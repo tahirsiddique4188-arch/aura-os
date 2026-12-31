@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA OS — Your Phone, Truly Alive</title>
+  <meta name="description" content="AURA OS is a native Android AI Voice Agent with Living Memory, 7 Interactive Personas, 16 Live Voice Orbs, and Instant Phone Automation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg-elev: #0d1220;
+      --card: rgba(16, 23, 40, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.38);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --blue: #3b82f6;
+      --violet: #a855f7;
+      --grad: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 35%, rgba(168, 85, 247, 0.10) 0%, transparent 42%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 9, 15, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 17px;
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #38bdf8, #6366f1 65%, #0f172a 100%);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .brand-icon::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #07090f;
+      box-shadow: inset 0 0 8px rgba(56, 189, 248, 0.8);
+    }
+    .nav-links {
+      display: none;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--grad);
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.36);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 34px rgba(56, 189, 248, 0.58);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text);
+      border-color: var(--border-glow);
+    }
+    .btn-ghost:hover {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: var(--cyan);
+    }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 40px;
+      text-align: center;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      margin-bottom: 20px;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+    h1 {
+      font-size: clamp(36px, 7.5vw, 64px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .grad-text {
+      background: linear-gradient(90deg, #60a5fa 0%, #38bdf8 55%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: clamp(15px, 2.4vw, 18px);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    /* Interactive Hero Phone Stage */
+    .phone-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 auto;
+    }
+    .phone-aura {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -56%);
+      width: min(420px, 90vw);
+      height: min(420px, 90vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(139, 92, 246, 0.16) 45%, transparent 72%);
+      filter: blur(26px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .phone-frame {
+      position: relative;
+      z-index: 1;
+      width: 274px;
+      padding: 10px;
+      border-radius: 40px;
+      background: linear-gradient(160deg, #27324a 0%, #0d1322 50%, #1e293b 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.34);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 40px rgba(56, 189, 248, 0.18);
+    }
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 19.4;
+      border-radius: 31px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.28s ease;
+    }
+    .hero-persona-caption {
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      z-index: 1;
+    }
+    .persona-tabs {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      max-width: 560px;
+    }
+    .persona-tab {
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .persona-tab:hover {
+      color: var(--text);
+      border-color: var(--border-glow);
+    }
+    .persona-tab.active {
+      background: var(--grad);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.42);
+    }
+
+    /* Section Headings */
+    section { padding: 52px 0; }
+    .sec-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-size: clamp(24px, 4.5vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .sec-desc {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    /* Screenshot Showcase Strip */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+    }
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .shot-img-wrap {
+      border-radius: 15px;
+      overflow: hidden;
+      aspect-ratio: 9 / 19;
+      background: #0b1120;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .shot-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shot-name {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .shot-role {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Bento Feature Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .bento-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .bento-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+    }
+    .bento-icon {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+    }
+    .bento-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bento-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Pricing Banner */
+    .pricing-banner {
+      background: linear-gradient(135deg, rgba(16, 25, 48, 0.92) 0%, rgba(11, 17, 33, 0.96) 100%);
+      border: 1px solid var(--border-glow);
+      border-radius: 28px;
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .price-tag {
+      font-size: clamp(32px, 6vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .price-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 6px;
+    }
+    .price-meta {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #7dd3fc;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* Install Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .step-card {
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .step-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .step-card p { font-size: 13px; color: var(--muted); }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 6, 14, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+    }
+    .lightbox-inner img {
+      width: 100%;
+      border-radius: 26px;
+      border: 1.5px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+    }
+    .lightbox-caption {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-glow);
+      background: #0f172a;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (min-width: 720px) {
+      .nav-links { display: flex; }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 38px 42px;
+      }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span>AURA OS</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#personas">Personas</a></li>
+        <li><a href="#features">Capabilities</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <a href="#" class="btn btn-primary btn-sm js-download-apk">Download APK</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill-badge">
+          <span class="pill-dot"></span>
+          <span>Android Native AI Voice Agent</span>
+        </div>
+        <h1>Your Phone, <span class="grad-text">Truly Alive.</span></h1>
+        <p class="hero-sub">
+          Native Android AI Voice Assistant with Living Memory, 7 Interactive Live2D Personas &amp; Plasma Cores, 16 Live Voice Orbs, and Instant Phone Automation.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary js-download-apk">Download Free APK</a>
+          <a href="#pricing" class="btn btn-ghost">Get &#8377;49 Lifetime Pass</a>
+        </div>
+
+        <div class="phone-stage">
+          <div class="phone-aura" aria-hidden="true"></div>
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img id="heroPhoneImg" src="assets/lyra.jpg" alt="AURA OS Live Interface" />
+            </div>
+          </div>
+          <div id="heroCaption" class="hero-persona-caption">LYRA &middot; Caring Live2D Companion</div>
+          <div class="persona-tabs" id="personaTabs" role="tablist" aria-label="Switch AURA OS Persona Preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="personas">
+      <div class="container">
+        <div class="sec-kicker">Real App Screenshots</div>
+        <h2 class="sec-title">7 Interactive Personas &amp; Plasma Orbs</h2>
+        <p class="sec-desc">
+          Switch instantly between animated Live2D companions and reactive 3D plasma cores—each paired with its own voice and blinking Dynamic Island style. Tap any screenshot to inspect full screen.
+        </p>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-kicker">System Capabilities</div>
+        <h2 class="sec-title">Built for Real Android Control</h2>
+        <p class="sec-desc">
+          Designed natively for Android phones—no PC required, no cloud lag, and full voice-first automation.
+        </p>
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3v2a3 3 0 0 0 2 2.83V17a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-2.17A3 3 0 0 0 19 12v-2a3 3 0 0 0-3-3V6a4 4 0 0 0-4-4Z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+            </div>
+            <div>
+              <h3>Living Memory</h3>
+              <p>Remembers your preferences, facts, and daily habits locally from minute one, with automatic encrypted Google Drive sync.</p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+              <h3>Instant Phone Actions</h3>
+              <p>Sets alarms and timers, places WhatsApp voice or video calls, sends messages, and launches any installed app on command.</p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div>
+              <h3>Visual Screen Automation</h3>
+              <p>Sees and navigates your phone screen step-by-step while keeping your microphone live so you can steer or stop anytime.</p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M8 6v12"/><path d="M16 6v12"/><path d="M4 10v4"/><path d="M20 10v4"/></svg>
+            </div>
+            <div>
+              <h3>16 Live Orbs &amp; Blinking Islands</h3>
+              <p>Choose from 16 animated 3D voice orbs, an interactive 3D Neural Core brain, and 7 expressive blinking Dynamic Islands.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="pricing-banner">
+          <div>
+            <div class="sec-kicker">Launch Offer</div>
+            <div class="price-tag">&#8377;49 Lifetime Pass</div>
+            <p class="price-sub">One-time payment inside the app. Zero monthly subscriptions.</p>
+            <div class="price-meta">Android 10+ &middot; Local Privacy &middot; Official Direct APK</div>
+          </div>
+          <div>
+            <a href="#" class="btn btn-primary js-download-apk" style="padding: 15px 30px; font-size: 15px;">Download Now</a>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h4>Download Official APK</h4>
+            <p>Tap Download Now to get the latest signed AURA OS release directly from GitHub Releases.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h4>Install on Android</h4>
+            <p>Open the downloaded APK file and allow installation from your browser if prompted.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h4>Wake Your Agent</h4>
+            <p>Pick your favorite Live2D companion or Voice Orb, tap the mic, and control your phone hands-free.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>AURA OS</strong> &mdash; Native Android AI Voice &amp; Phone Automation Assistant.
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+      <img id="lightboxImg" src="" alt="AURA OS Screenshot Preview" />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIG: Paste your public GitHub Releases direct APK link here!
+    // Example: "https://github.com/tahirsiddique4188-arch/aura-os/releases/latest/download/AURA_OS.apk"
+    // =========================================================================
+    const APK_DOWNLOAD_URL = "https://github.com/tahirsiddique4188-arch/aura-os/releases/latest/download/AURA_OS.apk";
+
+    document.querySelectorAll(".js-download-apk").forEach((el) => {
+      el.setAttribute("href", APK_DOWNLOAD_URL);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+    });
+
+    const PERSONAS = [
+      { id: "lyra",   name: "LYRA",   role: "Caring Live2D Companion",   img: "assets/lyra.jpg" },
+      { id: "maya",   name: "MAYA",   role: "Warm Personal Partner",     img: "assets/maya.jpg" },
+      { id: "mayra",  name: "MAYRA",  role: "Playful Live2D Assistant",  img: "assets/mayra.jpg" },
+      { id: "nova",   name: "NOVA",   role: "Smart Everyday Co-Pilot",   img: "assets/nova.jpg" },
+      { id: "ultron", name: "ULTRON", role: "Crimson Tactical Core",     img: "assets/ultron.jpg" },
+      { id: "jarvis", name: "JARVIS", role: "Golden Executive Core",     img: "assets/jarvis.jpg" },
+      { id: "argus",  name: "ARGUS",  role: "Sapphire Vision Core",      img: "assets/argus.jpg" }
+    ];
+
+    const heroImg = document.getElementById("heroPhoneImg");
+    const heroCaption = document.getElementById("heroCaption");
+    const tabsWrap = document.getElementById("personaTabs");
+    const galleryGrid = document.getElementById("galleryGrid");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+
+    let activeIdx = 0;
+    let autoTimer = null;
+
+    function selectHeroPersona(idx, resetTimer = false) {
+      activeIdx = idx;
+      const p = PERSONAS[idx];
+      heroImg.style.opacity = "0.25";
+      setTimeout(() => {
+        heroImg.src = p.img;
+        heroImg.alt = `AURA OS - ${p.name}`;
+        heroCaption.textContent = `${p.name} · ${p.role}`;
+        heroImg.style.opacity = "1";
+      }, 140);
+
+      document.querySelectorAll(".persona-tab").forEach((btn, i) => {
+        btn.classList.toggle("active", i === idx);
+      });
+
+      if (resetTimer) {
+        clearInterval(autoTimer);
+        startAutoCycle();
+      }
+    }
+
+    function startAutoCycle() {
+      autoTimer = setInterval(() => {
+        selectHeroPersona((activeIdx + 1) % PERSONAS.length, false);
+      }, 3600);
+    }
+
+    PERSONAS.forEach((p, idx) => {
+      // Hero switcher pill
+      const btn = document.createElement("button");
+      btn.className = "persona-tab" + (idx === 0 ? " active" : "");
+      btn.textContent = p.name;
+      btn.addEventListener("click", () => selectHeroPersona(idx, true));
+      tabsWrap.appendChild(btn);
+
+      // Gallery card
+      const card = document.createElement("div");
+      card.className = "shot-card";
+      card.innerHTML = `
+        <div class="shot-img-wrap">
+          <img src="${p.img}" alt="AURA OS ${p.name} Screenshot" loading="lazy" />
+        </div>
+        <div class="shot-name">${p.name}</div>
+        <div class="shot-role">${p.role}</div>
+      `;
+      card.addEventListener("click", () => {
+        lightboxImg.src = p.img;
+        lightboxCaption.textContent = `${p.name} · ${p.role}`;
+        lightbox.classList.add("open");
+      });
+      galleryGrid.appendChild(card);
+    });
+
+    document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    startAutoCycle();
+  </script>
+</body>
+</html>
